@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tom Shaji | Professional Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-black: #050505;
+            --card-dark: #111111;
+            --accent-red: #ff3131;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%; padding: 15px 8%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(5, 5, 5, 0.95); z-index: 1000;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        
+        /* Two-Tone Eye Catchy Circular Logo */
+        .logo-circle { 
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--accent-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.3rem;
+            letter-spacing: -1px;
+            transition: 0.3s;
+            background: rgba(255, 49, 49, 0.05);
+            box-shadow: 0 0 10px rgba(255, 49, 49, 0.2);
+        }
+        .logo-circle .t-char { color: var(--accent-red); }
+        .logo-circle .s-char { color: var(--text-main); }
+        
+        .logo-circle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(255, 49, 49, 0.5);
+            border-color: #ffffff;
+        }
+
+        nav .nav-links a {
+            color: var(--text-main); text-decoration: none;
+            margin-left: 30px; font-size: 0.75rem; text-transform: uppercase;
+            letter-spacing: 1px; transition: 0.3s;
+        }
+        nav .nav-links a:hover { color: var(--accent-red); }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.85)), 
+                        url('WhatsApp Image 2026-01-10 at 12.32.03 AM.jpeg');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; padding: 0 10%;
+        }
+        
+        .hero h4 { color: #ffffff; letter-spacing: 4px; margin-bottom: 10px; font-size: 1.1rem; text-transform: uppercase; font-weight: 400; }
+        .hero h1 { font-size: 5.5rem; text-transform: uppercase; line-height: 1.1; }
+        .hero h1 span { border-right: 6px solid var(--accent-red); padding-right: 15px; color: var(--accent-red); }
+
+        /* --- Section Styling --- */
+        .section { padding: 100px 10%; border-bottom: 1px solid #111; }
+        .title-group { text-align: center; margin-bottom: 60px; }
+        .title-group h2 { font-size: 2.2rem; text-transform: uppercase; letter-spacing: 2px; }
+        .title-group h2::after {
+            content: ''; display: block; width: 50px; height: 3px; 
+            background: var(--accent-red); margin: 15px auto;
+        }
+
+        /* --- Circular Skills --- */
+        .circle-container {
+            display: flex; justify-content: space-around; flex-wrap: wrap;
+            gap: 30px; margin-bottom: 80px;
+        }
+        .circle-box { text-align: center; width: 150px; }
+        .circle {
+            width: 130px; height: 130px; border-radius: 50%;
+            border: 4px solid #222; border-top-color: var(--accent-red);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 15px; font-weight: bold; font-size: 1.2rem;
+        }
+        .circle-box p { font-size: 0.8rem; letter-spacing: 1px; color: var(--text-muted); text-transform: uppercase; }
+
+        /* --- Skill-Set Grid --- */
+        .skills-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;
+        }
+        .skill-card {
+            background: var(--card-dark); padding: 40px;
+            border-bottom: 3px solid transparent; transition: 0.4s;
+        }
+        .skill-card:hover { transform: translateY(-10px); border-color: var(--accent-red); }
+        .skill-card i { font-size: 2rem; color: var(--accent-red); margin-bottom: 20px; display: block; }
+        .skill-card h3 { margin-bottom: 10px; font-size: 1.1rem; text-transform: uppercase; }
+        .skill-card p { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* --- Timeline --- */
+        .timeline { max-width: 800px; margin: 0 auto; }
+        .timeline-item {
+            padding: 0 0 40px 30px; border-left: 2px solid #222; position: relative;
+        }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -7px; top: 0;
+            width: 12px; height: 12px; background: var(--accent-red); border-radius: 50%;
+        }
+        .timeline-item h3 { color: var(--accent-red); font-size: 1.2rem; margin-bottom: 5px; }
+
+        /* --- Contact --- */
+        .contact-flex { display: flex; gap: 50px; flex-wrap: wrap; }
+        .contact-info { flex: 1; min-width: 300px; }
+        .contact-form { flex: 1; min-width: 300px; }
+        .input-field {
+            width: 100%; background: #0f0f0f; border: 1px solid #222;
+            padding: 15px; color: white; margin-bottom: 15px; outline: none;
+        }
+        .input-field:focus { border-color: var(--accent-red); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .section { padding: 80px 5%; }
+            nav { padding: 15px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-circle">
+            <span class="t-char">T</span><span class="s-char">S</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#resume">Resume</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <h4>Data Analytics Enthusiast</h4>
+        <h1><span>TOM SHAJI</span></h1>
+        <p style="color: var(--text-muted); margin-top: 20px; letter-spacing: 3px; font-weight: 300;">
+            POSTGRADUATE STUDENT | COMPUTER SCIENCE | PROGRAMMER
+        </p>
+    </section>
+
+    <section class="section" id="about">
+        <div class="title-group">
+            <h2>About Me</h2>
+        </div>
+        <div style="max-width: 850px; margin: 0 auto; text-align: center;">
+            <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 60px;">
+                I am a motivated computer science postgraduate at Rajagiri College of Social Sciences. 
+                With a Bachelor’s degree in Mathematics, I apply logical precision to Data Analytics. 
+                I focus on improving my problem-solving skills and technical foundation through a disciplined approach to learning.
+            </p>
+
+            <div class="circle-container">
+                <div class="circle-box">
+                    <div class="circle">85%</div>
+                    <p>Python</p>
+                </div>
+                <div class="circle-box">
+                    <div class="circle">80%</div>
+                    <p>Mathematics</p>
+                </div>
+                <div class="circle-box">
+                    <div class="circle">75%</div>
+                    <p>Data Analysis</p>
+                </div>
+                <div class="circle-box">
+                    <div class="circle">90%</div>
+                    <p>Presentation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="skills" style="background: #080808;">
+        <div class="title-group">
+            <h2>Technical Skill-Set</h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fab fa-python"></i>
+                <h3>Python Development</h3>
+                <p>Advanced programming focusing on automation, data manipulation, and clean code architecture.</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Data Analytics</h3>
+                <p>Processing complex datasets to derive insights and create professional visualizations.</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-microchip"></i>
+                <h3>Problem Solving</h3>
+                <p>Applying mathematical foundations to solve algorithmic challenges and logical puzzles.</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-briefcase"></i>
+                <h3>Corporate Comms</h3>
+                <p>Professional communication skills tailored for collaborative and high-stakes environments.</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-chalkboard"></i>
+                <h3>Presentation</h3>
+                <p>High-impact storytelling and technical demonstration for stakeholders and teams.</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-terminal"></i>
+                <h3>Consistent Learning</h3>
+                <p>A committed lifelong learner staying updated with the latest computer science trends.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="resume">
+        <div class="title-group">
+            <h2>Academic Journey</h2>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>M.Sc. Computer Science (Data Analytics)</h3>
+                <p><strong>Rajagiri College of Social Sciences</strong></p>
+                <p style="color: var(--text-muted);">2025 — 2027 | Post-graduation focusing on advanced analytics.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>B.Sc. Mathematics</h3>
+                <p><strong>Nirmala College, Muvattupuzha</strong></p>
+                <p style="color: var(--text-muted);">2022 — 2025 | Foundation in pure and applied mathematics.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Python Programming Certification</h3>
+                <p><strong>Certified Professional</strong></p>
+                <p style="color: var(--text-muted);">Mastery in core Python logic and technical implementation.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="title-group">
+            <h2>Get In Touch</h2>
+        </div>
+        <div class="contact-flex">
+            <div class="contact-info">
+                <h3 style="margin-bottom: 25px; text-transform: uppercase;">Direct Connection</h3>
+                <p style="margin-bottom: 15px;"><i class="fas fa-phone" style="color: var(--accent-red); width: 25px;"></i> +91 8921199831</p>
+                <p style="margin-bottom: 15px;"><i class="fas fa-envelope" style="color: var(--accent-red); width: 25px;"></i> tomshaji1211@gmail.com</p>
+                <p style="margin-bottom: 40px;"><i class="fas fa-map-marker-alt" style="color: var(--accent-red); width: 25px;"></i> Kerala, India</p>
+                
+                <p style="margin-bottom: 15px; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;">Social Networks</p>
+                <div style="font-size: 1.5rem;">
+                    <a href="https://www.linkedin.com/in/tom-shaji-414589247" target="_blank" style="color:white; margin-right: 20px;"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com" target="_blank" style="color:white; margin-right: 20px;"><i class="fab fa-github"></i></a>
+                    <a href="mailto:tomshaji1211@gmail.com" style="color:white;"><i class="fas fa-at"></i></a>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form>
+                    <input type="text" class="input-field" placeholder="Your Name" required>
+                    <input type="email" class="input-field" placeholder="Email Address" required>
+                    <textarea class="input-field" rows="5" placeholder="How can I help you?" required></textarea>
+                    <button type="submit" style="background: var(--accent-red); color: white; border: none; padding: 15px 40px; font-weight: bold; cursor: pointer; text-transform: uppercase;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 50px; text-align: center; color: #333; font-size: 0.8rem; border-top: 1px solid #111;">
+        <p>© 2026 TOM SHAJI. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+</body>
+</html>
